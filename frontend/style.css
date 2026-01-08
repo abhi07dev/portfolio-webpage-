@@ -1,0 +1,39 @@
+body{
+    font-family: arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+}
+
+header{
+    background-color: #222;
+    color: white;
+    padding:20px;
+    text-align:center;
+}
+
+section{
+    max-width: 800px;
+    margin:auto;
+    padding:30px;
+}
+
+input, textarea, button {
+    width: 100%;
+    padding: 10px;
+    margin-top:10px;
+
+}
+/*input:hover, textarea:hover{
+    background-color: #a52222;
+}
+*/
+button{
+    background-color: #222;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: #444;
+}

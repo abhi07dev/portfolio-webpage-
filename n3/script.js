@@ -33,3 +33,49 @@ if (!reduceMotion && stage) {
     outlineName.style.transform = 'translate(0,0)';
   });
 }
+
+
+
+
+
+
+
+
+//cards below//
+const tabs = document.querySelectorAll('.tab');
+const gridSystematic = document.getElementById('grid-systematic');
+const gridPractice = document.getElementById('grid-practice');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+
+    if (tab.dataset.tab === 'systematic') {
+      gridSystematic.hidden = false;
+      gridPractice.hidden = true;
+    } else {
+      gridSystematic.hidden = true;
+      gridPractice.hidden = false;
+    }
+
+    revealCards();
+  });
+});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('in'), i * 90);
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+function revealCards() {
+  document.querySelectorAll('.card:not(.in)').forEach(card => {
+    if (!card.closest('[hidden]')) io.observe(card);
+  });
+}
+
+revealCards();
